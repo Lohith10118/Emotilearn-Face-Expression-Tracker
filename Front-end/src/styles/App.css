@@ -1,0 +1,18 @@
+/* App.css — Minimal global layout resets */
+
+/* Root application wrapper */
+.app {
+  min-height: 100vh;
+  font-family: 'Nunito', sans-serif;
+}
+
+/* Smooth page transitions */
+* {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Float animation (referenced by inline styles) */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-12px); }
+}

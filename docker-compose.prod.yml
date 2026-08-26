@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  ml:
+    image: "${DOCKERHUB_NAMESPACE:-your-dockerhub-namespace}/prod-emotilearn-ml:latest"
+    container_name: emotilearn-ml
+    expose:
+      - "8000"
+    environment:
+      - PORT=8000
+      - HOST=0.0.0.0
+      - ARTIFACTS_DIR=artifacts
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS}
+    restart: always
+    networks:
+      - emotilearn-network
+
+  backend:
+    image: "${DOCKERHUB_NAMESPACE:-your-dockerhub-namespace}/prod-emotilearn-backend:latest"
+    container_name: emotilearn-backend
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - CONNECTION_STRING=${DB_CONNECTION_STRING}
+      - AI_SERVICE_URL=http://ml:8000
+      - FRONTEND_URL=${FRONTEND_URL}
+      - SOCKET_CORS_ORIGIN=${SOCKET_CORS_ORIGIN}
+      - JWT_SECRET=${JWT_SECRET}
+      - ADMIN_JWT_SECRET=${ADMIN_JWT_SECRET}
+    depends_on:
+      - ml
+    restart: always
+    networks:
+      - emotilearn-network
+
+networks:
+  emotilearn-network:
+    driver: bridge
