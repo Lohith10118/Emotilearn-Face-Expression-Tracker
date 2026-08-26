@@ -24,9 +24,9 @@ const adminLogin = async (req, res) => {
     // Check hardcoded admin (only in development)
     if (process.env.NODE_ENV === 'development') {
       const ADMIN_ID = process.env.ADMIN_DEFAULT_ID || 'admin@emotilearn.com';
-      const ADMIN_PASS = process.env.ADMIN_DEFAULT_PASSWORD || 'Admin@123';
+      const ADMIN_PASS = process.env.ADMIN_DEFAULT_PASSWORD;
 
-      if (id === ADMIN_ID && password === ADMIN_PASS) {
+      if (ADMIN_PASS && id === ADMIN_ID && password === ADMIN_PASS) {
         const token = generateToken({
           id: 'admin-001',
           childname: 'Super Admin',
