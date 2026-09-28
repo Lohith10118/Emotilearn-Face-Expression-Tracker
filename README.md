@@ -322,5 +322,5 @@ This project is licensed under the [MIT License](LICENSE).
 
 ## ✉️ Contact & Support
 
-**Project Owner:** Girish Chiluveru  
-**Repository:** https://github.com/girishChiluveru/Emotilearn-Face-Expression-Tracker
+**Project Owner:** Parvatam Lohith Rau  
+**Repository:** https://github.com/Lohith10118/Emotilearn-Face-Expression-Tracker
